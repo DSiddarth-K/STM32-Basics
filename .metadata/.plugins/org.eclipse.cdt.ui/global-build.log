@@ -1,0 +1,103 @@
+19:09:36 **** Build of configuration Debug for project ADC_Sampling ****
+make -j16 all 
+arm-none-eabi-gcc -mcpu=cortex-m4 -g3 -DDEBUG -c -x assembler-with-cpp -MMD -MP -MF"Startup/startup_stm32f446rctx.d" -MT"Startup/startup_stm32f446rctx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Startup/startup_stm32f446rctx.o" "../Startup/startup_stm32f446rctx.s"
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RCTx -c -I../Inc -I"C:/Users/sidsi/STM32Cube/Repository/STM32Cube_FW_F4_V1.27.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include" -I"C:/Users/sidsi/STM32Cube/Repository/STM32Cube_FW_F4_V1.27.0/Drivers/CMSIS/Include" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Src/syscalls.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RCTx -c -I../Inc -I"C:/Users/sidsi/STM32Cube/Repository/STM32Cube_FW_F4_V1.27.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include" -I"C:/Users/sidsi/STM32Cube/Repository/STM32Cube_FW_F4_V1.27.0/Drivers/CMSIS/Include" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/syscalls.d" -MT"Src/syscalls.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/syscalls.o"
+arm-none-eabi-gcc "../Src/sysmem.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RCTx -c -I../Inc -I"C:/Users/sidsi/STM32Cube/Repository/STM32Cube_FW_F4_V1.27.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include" -I"C:/Users/sidsi/STM32Cube/Repository/STM32Cube_FW_F4_V1.27.0/Drivers/CMSIS/Include" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/sysmem.d" -MT"Src/sysmem.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/sysmem.o"
+../Src/main.c:22:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
+   22 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
+      |    ^~~~~~~
+arm-none-eabi-gcc -o "ADC_Sampling.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\sidsi\OneDrive\Documents\Projects\Projects\STM32-Basics\STM32-Basics\ADC_Sampling\STM32F446RCTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="ADC_Sampling.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: ADC_Sampling.elf
+ 
+arm-none-eabi-size  ADC_Sampling.elf 
+arm-none-eabi-objdump -h -S ADC_Sampling.elf  > "ADC_Sampling.list"
+   text	   data	    bss	    dec	    hex	filename
+    720	      0	   1568	   2288	    8f0	ADC_Sampling.elf
+Finished building: default.size.stdout
+ 
+Finished building: ADC_Sampling.list
+ 
+19:12:52 **** Incremental Build of configuration Debug for project ADC_Sampling ****
+make -j16 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RCTx -c -I../Inc -I"C:/Users/sidsi/STM32Cube/Repository/STM32Cube_FW_F4_V1.27.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include" -I"C:/Users/sidsi/STM32Cube/Repository/STM32Cube_FW_F4_V1.27.0/Drivers/CMSIS/Include" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+../Src/main.c:7:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
+    7 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
+      |    ^~~~~~~
+../Src/main.c: In function 'init':
+../Src/main.c:11:17: error: 'RCC' undeclared (first use in this function)
+   11 |                 RCC->AHB1ENR |= RCC_AHB1ENR_GPIOAEN;
+      |                 ^~~
+../Src/main.c:11:17: note: each undeclared identifier is reported only once for each function it appears in
+../Src/main.c:11:33: error: 'RCC_AHB1ENR_GPIOAEN' undeclared (first use in this function)
+   11 |                 RCC->AHB1ENR |= RCC_AHB1ENR_GPIOAEN;
+      |                                 ^~~~~~~~~~~~~~~~~~~
+../Src/main.c:12:33: error: 'RCC_APB2ENR_ADC1EN' undeclared (first use in this function)
+   12 |                 RCC->APB2ENR |= RCC_APB2ENR_ADC1EN;
+      |                                 ^~~~~~~~~~~~~~~~~~
+../Src/main.c:14:17: error: 'GPIOA' undeclared (first use in this function)
+   14 |                 GPIOA->MODER &= ~(3U << (1 * 2));
+      |                 ^~~~~
+../Src/main.c:18:17: error: 'ADC1' undeclared (first use in this function)
+   18 |                 ADC1->CR1 &= ~(3U << (12 * 2));
+      |                 ^~~~
+../Src/main.c: In function 'main':
+../Src/main.c:33:9: error: 'ADC1' undeclared (first use in this function)
+   33 |         ADC1->CR2 |= (1U << 30);
+      |         ^~~~
+../Src/main.c:36:37: error: 'ADC' undeclared (first use in this function)
+   36 |                         ADC_Value = ADC->DR;
+      |                                     ^~~
+make: *** [Src/subdir.mk:25: Src/main.o] Error 1
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+19:13:47 **** Incremental Build of configuration Debug for project ADC_Sampling ****
+make -j16 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RCTx -c -I../Inc -I"C:/Users/sidsi/STM32Cube/Repository/STM32Cube_FW_F4_V1.27.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include" -I"C:/Users/sidsi/STM32Cube/Repository/STM32Cube_FW_F4_V1.27.0/Drivers/CMSIS/Include" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+../Src/main.c:8:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
+    8 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
+      |    ^~~~~~~
+../Src/main.c: In function 'main':
+../Src/main.c:37:42: error: 'ADC_Common_TypeDef' has no member named 'DR'; did you mean 'CDR'?
+   37 |                         ADC_Value = ADC->DR;
+      |                                          ^~
+      |                                          CDR
+make: *** [Src/subdir.mk:25: Src/main.o] Error 1
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+19:15:07 **** Incremental Build of configuration Debug for project ADC_Sampling ****
+make -j16 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RCTx -c -I../Inc -I"C:/Users/sidsi/STM32Cube/Repository/STM32Cube_FW_F4_V1.27.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include" -I"C:/Users/sidsi/STM32Cube/Repository/STM32Cube_FW_F4_V1.27.0/Drivers/CMSIS/Include" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+../Src/main.c:8:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
+    8 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
+      |    ^~~~~~~
+arm-none-eabi-gcc -o "ADC_Sampling.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\sidsi\OneDrive\Documents\Projects\Projects\STM32-Basics\STM32-Basics\ADC_Sampling\STM32F446RCTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="ADC_Sampling.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: ADC_Sampling.elf
+ 
+arm-none-eabi-size  ADC_Sampling.elf 
+arm-none-eabi-objdump -h -S ADC_Sampling.elf  > "ADC_Sampling.list"
+   text	   data	    bss	    dec	    hex	filename
+    924	      0	   1568	   2492	    9bc	ADC_Sampling.elf
+Finished building: default.size.stdout
+ 
+Finished building: ADC_Sampling.list
+ 
+19:20:48 **** Incremental Build of configuration Debug for project ADC_Sampling ****
+make -j16 all 
+arm-none-eabi-size  ADC_Sampling.elf 
+   text	   data	    bss	    dec	    hex	filename
+    924	      0	   1568	   2492	    9bc	ADC_Sampling.elf
+Finished building: default.size.stdout
+ 
+19:20:57 **** Incremental Build of configuration Debug for project ADC_Sampling ****
+make -j16 all 
+arm-none-eabi-size  ADC_Sampling.elf 
+   text	   data	    bss	    dec	    hex	filename
+    924	      0	   1568	   2492	    9bc	ADC_Sampling.elf
+Finished building: default.size.stdout
+ 
+19:21:20 **** Incremental Build of configuration Debug for project ADC_Sampling ****
+make -j16 all 
+arm-none-eabi-size  ADC_Sampling.elf 
+   text	   data	    bss	    dec	    hex	filename
+    924	      0	   1568	   2492	    9bc	ADC_Sampling.elf
+Finished building: default.size.stdout
+ 
