@@ -2,7 +2,15 @@
 
 # Project Setup 
 
+A petentiometer is connected to the +3v3 and GND pins with the midpoint connected to pin A1. This pin is setup as an analog input pin and used to read the input signal.
+
 ## ADC Background
+
+The STM32-F446x is equipped with 3 12-bit 2.4 MSPS ADCs that can be run in triple interleaved mode for up to 7.2 MSPS. The ADC uses successive approximation to convert an analog voltage to digital values.
+
+# Successive Approximation 
+
+
 
 ## ADC Register Configuration
 
